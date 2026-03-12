@@ -1,0 +1,11 @@
+🔐 Admin Panel
+Access it via the "⚙️ Admin" button in the navbar, or go directly to http://localhost:5000/admin
+
+Login credentials:
+
+Field	Value
+Email	mrahmixen@gmail.com
+Password	AhmiXen@AI!021
+Forgot Password — Click "Forgot password?" on the login page. It will ask:
+
+"What is the name of your brand?" → Answer: ahmixen

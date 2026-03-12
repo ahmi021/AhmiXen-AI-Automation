@@ -1,0 +1,5 @@
+flask
+requests
+python-dotenv
+schedule
+google-api-python-client
