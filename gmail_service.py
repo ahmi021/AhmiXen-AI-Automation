@@ -1,8 +1,11 @@
 import smtplib
+import logging
 from email.message import EmailMessage
 import config
 from email.utils import make_msgid
 import mimetypes
+
+logger = logging.getLogger(__name__)
 
 def send_email(subject, html_content, recipient_email=None):
     if not config.GMAIL_SENDER or not config.GMAIL_APP_PASSWORD:
@@ -33,12 +36,12 @@ def send_email(subject, html_content, recipient_email=None):
                 cid="<logo>"
             )
     except Exception as e:
-        print(f"Warning: Could not embed logo image: {e}")
+        logger.warning(f"Could not embed logo image: {e}")
     
     try:
         with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
             smtp.login(config.GMAIL_SENDER, config.GMAIL_APP_PASSWORD)
             smtp.send_message(msg)
-        print(f"Email sent successfully to {config.GMAIL_RECIPIENT}")
+        logger.info(f"Email sent successfully to {config.GMAIL_RECIPIENT}")
     except Exception as e:
-        print(f"An error occurred while sending email: {e}")
+        logger.error(f"An error occurred while sending email: {e}")

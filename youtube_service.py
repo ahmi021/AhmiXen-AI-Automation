@@ -1,5 +1,8 @@
 import requests
+import logging
 from config import SCRAPINGDOG_API_KEY, SCRAPINGDOG_URL, KEYWORDS
+
+logger = logging.getLogger(__name__)
 
 def fetch_and_filter_videos(custom_keywords=None):
     if not SCRAPINGDOG_API_KEY:
@@ -13,7 +16,7 @@ def fetch_and_filter_videos(custom_keywords=None):
     
     for keyword in target_keywords:
         url = f"https://api.scrapingdog.com/youtube/search?api_key={SCRAPINGDOG_API_KEY}&search_query={keyword}"
-        print(f"Fetching Scrapingdog results for: {keyword}")
+        logger.info(f"Fetching Scrapingdog results for: {keyword}")
         try:
             response = requests.get(url)
             response.raise_for_status()
@@ -44,7 +47,7 @@ def fetch_and_filter_videos(custom_keywords=None):
                         'views': views_int
                     })
         except Exception as e:
-            print(f"Error fetching for keyword '{keyword}': {e}")
+            logger.error(f"Error fetching for keyword '{keyword}': {e}")
             
     # Sort by views descending
     viral_videos.sort(key=lambda x: x['views'], reverse=True)

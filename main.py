@@ -1,3 +1,4 @@
+import logging
 import schedule
 import time
 import requests
@@ -7,6 +8,16 @@ from email_template import generate_html_report
 from gmail_service import send_email
 from datetime import datetime, timedelta
 import config
+
+# Configure Logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s [%(levelname)s] %(message)s',
+    handlers=[
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger(__name__)
 
 # ─── Admin / System notification email (always receives health alerts) ─────────
 ADMIN_NOTIFY_EMAIL = "ahmadalihafiz@icloud.com"
@@ -21,28 +32,28 @@ _last_digest_sent  = None   # datetime of last digest email
 #  CORE AUTOMATION
 # ═══════════════════════════════════════════════════════════════
 def run_automation(keywords=None, recipient_email=None):
-    print(f"[{datetime.now()}] Running YouTube Viral Video Automation...")
+    logger.info("Running YouTube Viral Video Automation...")
     try:
         viral_videos = fetch_and_filter_videos(keywords)
         
         if not viral_videos:
-            print("No viral videos found today. Sending fallback email.")
+            logger.info("No viral videos found today. Sending fallback email.")
             html_content = "<p>The YouTube automation ran successfully, but no videos met the viral criteria in the last 24 hours.</p>"
             send_email("No Viral AI & Tech Videos Today", html_content, recipient_email)
             return
 
-        print(f"Found {len(viral_videos)} viral videos. Generating report...")
+        logger.info(f"Found {len(viral_videos)} viral videos. Generating report...")
         html_content = generate_html_report(viral_videos)
         
         send_email("Daily Viral AI & Tech Videos (Last 24 Hours)", html_content, recipient_email)
-        print("Automation completed successfully.")
+        logger.info("Automation completed successfully.")
         
     except requests.RequestException as e:
-        print(f"Scrapingdog API Error: {e}")
+        logger.error(f"Scrapingdog API Error: {e}")
         send_email("YouTube Automation Error - API Issue", f"<p>Error fetching from Scrapingdog: {e}</p>", recipient_email)
             
     except Exception as e:
-        print(f"Error during automation: {e}")
+        logger.exception("Error during automation")
         try:
             send_email("YouTube Automation Error", f"<p>An unexpected error occurred: {e}</p>", recipient_email)
         except:
@@ -155,11 +166,11 @@ def check_api_health():
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     _health_log.append((ts, status, detail))
 
-    print(f"[{ts}] API Health Check: {status.upper()} — {detail}")
+    logger.info(f"API Health Check: {status.upper()} — {detail}")
 
     # Only send alert email if status just changed from ok → error (avoid spam)
     if status == 'error' and _last_api_status != 'error':
-        print(f"[{ts}] API issue detected — sending alert to {ADMIN_NOTIFY_EMAIL}")
+        logger.error(f"API issue detected — sending alert to {ADMIN_NOTIFY_EMAIL}")
         try:
             send_email(
                 "🚨 AhmiXen API Alert — Connection Issue Detected",
@@ -167,10 +178,10 @@ def check_api_health():
                 ADMIN_NOTIFY_EMAIL
             )
         except Exception as e:
-            print(f"Failed to send health alert email: {e}")
+            logger.exception("Failed to send health alert email")
     elif status == 'ok' and _last_api_status == 'error':
         # API recovered — send a recovery notification
-        print(f"[{ts}] API recovered — sending recovery notice to {ADMIN_NOTIFY_EMAIL}")
+        logger.info(f"API recovered — sending recovery notice to {ADMIN_NOTIFY_EMAIL}")
         try:
             send_email(
                 "✅ AhmiXen API Recovered — Connection Restored",
@@ -180,7 +191,7 @@ def check_api_health():
                 ADMIN_NOTIFY_EMAIL
             )
         except Exception as e:
-            print(f"Failed to send recovery email: {e}")
+            logger.exception("Failed to send recovery email")
 
     _last_api_status = status
 
@@ -275,7 +286,7 @@ if __name__ == "__main__":
     web_thread = threading.Thread(target=start_flask, daemon=True)
     web_thread.start()
 
-    print("Web UI started. You can manually trigger automation by visiting http://localhost:5000")
+    logger.info("Web UI started. You can manually trigger automation by visiting http://localhost:5000")
 
     # Run scheduler in main thread
     setup_scheduler()
