@@ -64,8 +64,21 @@ PUBLIC_HTML = """
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AhmiXen AI - YouTube Viral Video Finder</title>
+    <meta name="google-site-verification" content="YxlLF38Q6vX8G32YehgwCXfXLgdDNGV5VeRjcJm7nqk" />
     <meta name="description" content="Instantly discover viral AI & Tech YouTube videos. Get a curated report delivered to your inbox.">
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-57BX8DHJN2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-57BX8DHJN2');
+    </script>
+    
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
     <style>
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
         :root{
@@ -189,7 +202,7 @@ PUBLIC_HTML = """
 
 <!-- NAVBAR -->
 <nav>
-    <a class="nav-logo" href="#"><img src="/static/AhmiXen-Logo-WHITE.png" alt="AhmiXen"></a>
+    <a class="nav-logo" href="#"><img src="static/AhmiXen-Logo-WHITE.png" alt="AhmiXen"></a>
     <div class="nav-links">
         <a class="admin-link" href="/admin">⚙️ Admin</a>
         <a class="yt-btn" href="https://www.youtube.com/@AhmiXen" target="_blank" rel="noopener">
@@ -331,6 +344,18 @@ LOGIN_HTML = """
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Admin Login – AhmiXen</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="/favicon.png">
+
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-57BX8DHJN2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-57BX8DHJN2');
+</script>
+    
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0d0618;--card:rgba(33,16,58,.8);--border:rgba(255,255,255,.08);--accent:#7c3aed;--accent2:#00b1ff;--text:#f1f0f5;--muted:#9d8ec4;--error:#f43f5e}
@@ -364,7 +389,7 @@ h1{text-align:center;font-size:1.3rem;font-weight:800;margin-bottom:6px;backgrou
 </style></head><body>
 <div class="bg-canvas"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
 <div class="card">
-    <div class="logo-wrap"><img src="/static/AhmiXen-Logo-WHITE.png" alt="AhmiXen"></div>
+    <div class="logo-wrap"><img src="/AhmiXen-Logo-WHITE.png" alt="AhmiXen"></div>
     <h1>Admin Login</h1>
     <p class="sub">Manage API credentials &amp; settings</p>
     {% if error %}<div class="alert error">❌ {{ error }}</div>{% endif %}
@@ -396,6 +421,7 @@ FORGOT_HTML = """
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Forgot Password – AhmiXen Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="/favicon.png">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0d0618;--card:rgba(33,16,58,.8);--border:rgba(255,255,255,.08);--accent:#7c3aed;--accent2:#00b1ff;--text:#f1f0f5;--muted:#9d8ec4;--error:#f43f5e}
@@ -455,6 +481,7 @@ ADMIN_HTML = """
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Admin Dashboard – AhmiXen</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="/favicon.png">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0d0618;--card:rgba(33,16,58,.7);--border:rgba(255,255,255,.08);--accent:#7c3aed;--accent2:#00b1ff;--text:#f1f0f5;--muted:#9d8ec4;--success:#22c55e;--error:#f43f5e}
@@ -518,7 +545,7 @@ main{position:relative;z-index:1;padding:100px 24px 60px;max-width:800px;margin:
 <body>
 <div class="bg-canvas"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
 <nav>
-    <a class="nav-logo" href="/"><img src="/static/AhmiXen-Logo-WHITE.png" alt="AhmiXen"></a>
+    <a class="nav-logo" href="/"><img src="/AhmiXen-Logo-WHITE.png" alt="AhmiXen"></a>
     <div class="nav-links">
         <span class="nav-tag">⚙️ Admin Panel</span>
         <a class="back-btn" href="/">← Tool</a>
